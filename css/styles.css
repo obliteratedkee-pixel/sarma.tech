@@ -250,19 +250,20 @@ details:has(:target)::details-content { transition: none; }
 /* Кнопка: текст и отсек со стрелкой, чтобы не путать с чёрными плашками.
    Стрелка показывает, что будет: вправо — переход или отправка, вниз/вверх — форма раскроется или свернётся */
 .button {
-  --button-bg: var(--color-inverse-bg); --button-ink: var(--color-inverse-text); --button-rule: var(--color-text-muted);
   --button-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='M3 10h13M11 4.5 16.5 10 11 15.5'/%3E%3C/svg%3E");
-  --button-turn: 0deg; --button-shift: 0;
-  position: relative; justify-self: start; display: inline-flex; align-items: center;
+  --button-turn: 0deg; --button-shift: 0; --button-fill: 0;
+  position: relative; isolation: isolate; justify-self: start; display: inline-flex; align-items: center;
   min-width: 16rem; min-height: 3.5rem; padding: var(--space-s) 5rem var(--space-s) var(--space-l);
   border: 1px solid var(--color-inverse-bg);
-  background: var(--button-bg);
-  color: var(--button-ink); text-decoration: none; white-space: nowrap; cursor: pointer;
-  transition: background-color var(--button-duration) var(--button-ease), color var(--button-duration) var(--button-ease), transform 150ms var(--button-ease);
+  background: linear-gradient(var(--color-text-muted), var(--color-text-muted)) right 3.5rem center / 1px 100% no-repeat var(--color-inverse-bg);
+  color: var(--color-inverse-text); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: transform 150ms var(--ease);
 }
+/* Белый слой с difference: чёрное под ним становится белым, белый текст — чёрным.
+   Движется только transform, поэтому анимация идёт ровно */
 .button::before {
-  content: ""; position: absolute; inset-block: 0; right: 3.5rem; width: 1px;
-  background: var(--button-rule); transition: background-color var(--button-duration) var(--button-ease);
+  content: ""; position: absolute; z-index: 1; inset: 0; background: #fff; mix-blend-mode: difference; pointer-events: none;
+  transform: scaleX(var(--button-fill)); transform-origin: left; transition: transform var(--button-duration) var(--button-ease);
 }
 .button::after {
   content: ""; position: absolute; top: calc(50% - 0.625rem); right: 1.125rem; width: 1.25rem; height: 1.25rem;
@@ -271,10 +272,9 @@ details:has(:target)::details-content { transition: none; }
 }
 .button--back { --button-turn: 180deg; }
 .request > .button { --button-turn: 90deg; }
-.request[open] > .button { --button-turn: -90deg; --button-bg: var(--color-bg); --button-ink: var(--color-text); --button-rule: var(--color-text); }
+.request[open] > .button { --button-turn: -90deg; --button-fill: 1; }
 @media (hover: hover) {
-  .button:hover { --button-bg: var(--color-bg); --button-ink: var(--color-text); --button-rule: var(--color-text); --button-shift: 0.25rem; }
-  .request[open] > .button:hover { --button-bg: var(--color-inverse-bg); --button-ink: var(--color-inverse-text); --button-rule: var(--color-text-muted); }
+  .button:hover { --button-fill: 1; --button-shift: 0.25rem; }
 }
 .button:active { transform: translateY(2px); }
 
