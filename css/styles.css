@@ -93,9 +93,20 @@ h1, h2, h3, h4 {
   text-decoration: none;
 }
 .nav__link { white-space: nowrap; }
-@media (max-width: 22.49rem) { .nav__extra { display: none; } }
+@media (max-width: 24.3rem) { .nav__extra { display: none; } }
 .nav__link:focus-visible { outline-offset: 0; }
-.nav__link:hover, .submenu__link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.nav__link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* «заказать услугу»: чёрная кнопка. Фон ниже самой ссылки, чтобы область нажатия осталась во всю шапку */
+.nav__link--button { --button-pad: 0.875rem; position: relative; isolation: isolate; padding-inline: var(--button-pad); color: var(--color-inverse-text); }
+.nav__link--button::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(50% - 1.0625rem) 0; border-radius: 1.0625rem;
+  background: var(--color-inverse-bg); transition: background-color var(--duration) var(--ease);
+}
+.nav__link--button:hover { text-decoration: none; }
+.nav__link--button:hover::before, .is-open > .nav__link--button::before { background: var(--color-inverse-line); }
+.nav__link--button .nav__chevron { filter: invert(1); }
+@media (max-width: 29.99rem) { .nav { gap: var(--space-s); } .nav__link--button { --button-pad: 0.75rem; } }
 .nav__chevron, .submenu { display: none; }
 
 /* Первый экран */
@@ -327,6 +338,7 @@ button.button { border: 0; font: inherit; cursor: pointer; min-height: 3.25rem; 
 
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .header { --scrubber-width: 11.25rem; }  /* иначе линия касается меню */
+  .header .nav { gap: 2rem; }
 }
 
 @media (min-width: 48rem) {
@@ -372,7 +384,9 @@ button.button { border: 0; font: inherit; cursor: pointer; min-height: 3.25rem; 
   .header { padding-inline: calc(var(--bar-inset) + 2.29rem) calc(var(--bar-inset) + 5.9rem); }
   .nav { gap: 4.8rem; }
   .nav__item--menu { margin-right: -0.7rem; }
+  .nav__item--order { margin-inline: -1.125rem -1.825rem; }  /* текст остаётся на своём месте */
   .nav__link { min-height: var(--header-height); }
+  .nav__link--button { --button-pad: 1.125rem; }
   .nav__chevron { display: block; }
 }
 
@@ -465,10 +479,24 @@ button.button { border: 0; font: inherit; cursor: pointer; min-height: 3.25rem; 
     opacity: 1; transform: none;
     transition-duration: 320ms; transition-delay: calc(80ms + var(--i) * 20ms);
   }
-  .submenu__link { display: block; padding-block: var(--space-s); text-decoration: none; }
+  .nav__item--order .submenu { left: calc(0.875rem - var(--menu-pad)); }
+  .submenu__link {
+    display: block; padding-block: var(--space-s);
+    text-decoration: underline 2px transparent; text-underline-offset: 0.4em; text-decoration-skip-ink: none;
+    transition: text-decoration-color 200ms var(--menu-ease);
+  }
+  .submenu__link:hover, .submenu__link:focus-visible { text-decoration-color: var(--line, currentColor); }
+  .submenu__link--summer { --line: var(--color-package-summer); }
+  .submenu__link--winter { --line: var(--color-package-winter); }
+  .submenu__link--service { --line: var(--color-package-service); }
+  .submenu__link--extended { --line: var(--color-package-extended); }
+  .submenu__link--base { --line: var(--color-package-base); }
   .submenu__link:focus-visible { outline-offset: -2px; }
   .nav__chevron { transition: transform var(--menu-duration) var(--menu-ease); }
   .is-open > .nav__link .nav__chevron { transform: rotate(180deg); }
+}
+@media (min-width: 64rem) {
+  .nav__item--order .submenu { left: calc(1.125rem - var(--menu-pad)); }
 }
 
 @media (prefers-reduced-transparency: reduce) {

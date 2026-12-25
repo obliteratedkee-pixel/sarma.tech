@@ -15,6 +15,11 @@
   --color-inverse-text: #ffffff;
   --color-inverse-muted: #a6a6a6;
   --color-inverse-line: #333333;
+  --color-package-summer: #fc8f14;    /* линии в меню: цвета иконок пакетов */
+  --color-package-winter: #1450d2;
+  --color-package-service: #45cdf5;
+  --color-package-extended: #0b2f8f;
+  --color-package-base: #1f8bf5;
   --color-map-glass-1: #3f7bea;      /* карта: матовое синее стекло */
   --color-map-glass-2: #2a60cf;
   --color-map-glass-3: #4b8af2;
