@@ -1,0 +1,95 @@
+/* Дизайн-токены. Значения сняты с фрейма Figma «main page» (117:2):
+   в файле нет Variables, поэтому имена заданы здесь. */
+:root {
+  /* Цвет */
+  --color-bg: #ffffff;
+  --color-text: #000000;
+  --color-surface: #f7f7f7;          /* #00000008 поверх белого */
+  --color-glass: rgb(245 245 247 / 0.8);                /* на белом = --color-surface */
+  --glass-filter: saturate(180%) blur(20px);
+  --color-text-muted: #595959;
+  --color-field-line: #767676;
+  --color-error: #b3261e;
+  --color-line: #d9d9d9;
+  --color-inverse-bg: #000000;
+  --color-inverse-text: #ffffff;
+  --color-inverse-muted: #a6a6a6;
+  --color-inverse-line: #333333;
+  --color-map-glass-1: #3f7bea;      /* карта: матовое синее стекло */
+  --color-map-glass-2: #2a60cf;
+  --color-map-glass-3: #4b8af2;
+  --color-map-side: #1a48a8;
+  --color-map-region: #9ccbff;
+  --color-map-region-line: #e2f0ff;
+  --color-map-region-side: #3f7fd8;
+  --color-map-region-active: #e6f5ff;
+  --color-map-glow: #9fd0ff;
+
+  /* Типографика: только Inter, Bold — заголовки, Regular — остальное */
+  --font-family: "Inter", sans-serif;
+  --font-regular: 400;
+  --font-bold: 700;
+  --tracking-heading: -0.01em;
+
+  --text-nav: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: 1rem;
+  --text-title: clamp(1.25rem, 5.9vw, 1.375rem);
+  --text-statement: 1.5rem;
+  --text-heading: 2.75rem;
+  --text-logo: 2rem;
+  --text-display: 15.2vw;
+
+  --leading-display: 0.9183;
+  --leading-heading: 1.1;
+  --leading-text: 1.45;
+  --leading-figma: 1.21;             /* «normal» для Inter */
+
+  /* Отступы */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-section: 5rem;
+
+  /* Сетка */
+  --page-gutter: 1rem;
+  --bar-width: 73.1875rem;           /* 1171 */
+  --content-width: 70.84375rem;      /* 1133.5 */
+  --hero-width: 73.8125rem;          /* 1181 */
+  --header-height: 3.40625rem;       /* 54.5 */
+  --scrubber-width: 13.69rem;        /* 219 */
+  --scrubber-dot: 0.64rem;           /* 10.25 */
+
+  --duration: 280ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --icon-spin: 110deg;               /* сколько прокручиваются иконки пакетов */
+  --icon-duration: 750ms;
+  --icon-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --menu-pad: 1.75rem;
+  --menu-duration: 320ms;
+  --menu-ease: cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-body: 1.0625rem;
+    --text-lead: 1.115rem;           /* 17.84 */
+    --text-title: 2rem;
+    --text-statement: 2.2133rem;     /* 35.41 */
+    --text-heading: 5rem;
+    --text-logo: 2.61375rem;         /* 41.82 */
+    --text-display: min(11.248vw, 10.123rem); /* 161.97 при 1440 */
+    --space-section: 7.125rem;       /* 114 */
+    --page-gutter: 2rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --text-nav: 0.91rem;             /* 14.56 */
+  }
+}
