@@ -71,6 +71,8 @@
 
   --duration: 280ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  --button-duration: 550ms;          /* мягкая смена цвета кнопок */
+  --button-ease: cubic-bezier(0.45, 0, 0.55, 1);
   --icon-spin: 110deg;               /* сколько прокручиваются иконки пакетов */
   --icon-duration: 750ms;
   --icon-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
